@@ -1,0 +1,50 @@
+---
+- name: Install basic and important packages
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Install default tools
+      ansible.builtin.apt:
+        name:
+          # Basic tools
+          - git
+          - tmux
+          - make
+          - curl
+          - wget
+          - ca-certificates
+          - gnupg
+          - jq
+          - rsync
+          - tree
+          - less
+          - bash-completion
+
+          # System monitoring
+          - btop
+          - htop
+          - ncdu
+          - sysstat
+          - iotop
+
+          # Network tools
+          - net-tools
+          - dnsutils
+          - iputils-ping
+          - traceroute
+          - tcpdump
+          - lsof
+          - netcat-openbsd
+          - mtr-tiny
+
+          # Archive tools
+          - zip
+          - unzip
+
+          # Editors
+          - vim
+          - nano
+
+        state: present
+        update_cache: true
