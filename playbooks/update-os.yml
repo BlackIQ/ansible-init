@@ -1,0 +1,13 @@
+---
+- name: Update and Upgrade my hosts
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Update Repositories
+      ansible.builtin.apt:
+        update_cache: yes
+
+    - name: Upgrade Packages
+      ansible.builtin.apt:
+        upgrade: safe
